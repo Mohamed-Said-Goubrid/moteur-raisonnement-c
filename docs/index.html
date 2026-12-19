@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exécuter le moteur de raisonnement logique en C dans le navigateur.">
+  <title>Moteur de raisonnement logique — Démonstration</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Projet universitaire · Langage C</p>
+      <h1>Moteur de raisonnement logique</h1>
+      <p class="intro">Choisissez un problème et lancez le programme compilé en WebAssembly. Le résultat et les étapes de raisonnement apparaissent ci-dessous.</p>
+      <a href="https://github.com/Mohamed-Said-Goubrid/moteur-raisonnement-c">Consulter le code source sur GitHub</a>
+    </header>
+    <section class="panel" aria-labelledby="launch-title">
+      <h2 id="launch-title">Lancer une recherche</h2>
+      <form id="controls">
+        <label for="engine">Programme</label>
+        <select id="engine" name="engine">
+          <option value="1">Code 1 · recherche séquentielle</option>
+          <option value="2" selected>Code 2 · recherche avec retour arrière</option>
+        </select>
+        <label for="scenario">Problème</label>
+        <select id="scenario" name="scenario">
+          <option value="monkeys">Singes et bananes</option>
+          <option value="school">Aller à l’école</option>
+          <option value="blocs" selected>Déplacement des blocs</option>
+          <option value="berger">Loup, chèvre et chou</option>
+        </select>
+        <button type="submit" id="run">Exécuter le programme C</button>
+      </form>
+      <p class="hint" id="hint">Le programme 2 accepte les quatre problèmes.</p>
+    </section>
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">Résultat</h2>
+      <p id="status" role="status" aria-live="polite">Choisissez un problème puis lancez la recherche.</p>
+      <pre id="output" tabindex="0" aria-label="Sortie du programme">La sortie du programme s’affichera ici.</pre>
+    </section>
+    <footer>Les deux programmes sont compilés à partir des fichiers C du dépôt. Les exemples sont fournis avec le projet.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
