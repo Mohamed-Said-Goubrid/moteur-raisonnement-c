@@ -1,29 +1,32 @@
-# Moteur de raisonnement en C
+# Moteur de raisonnement logique en C
 
-Projet universitaire en binôme consacré à la représentation de faits et de règles, puis à la recherche d’une conclusion à partir de ces connaissances.
-
-## Deux versions
-
-- `code1.c` met en œuvre un premier moteur de raisonnement à partir du fichier `monkeys.txt`.
-- `code2.c` propose une recherche avec retour arrière à partir du fichier `blocs.txt`.
-
-Les autres fichiers texte fournissent des exemples de problèmes.
+Projet universitaire réalisé en binôme autour d’un moteur qui explore des états à partir de faits et de règles. Deux programmes illustrent la recherche d’un but et l’exploration de possibilités.
 
 ## Principe
+
+Une situation de départ est décrite par des faits. Une règle comporte des préconditions ainsi que des faits à ajouter ou à retirer. Lorsqu’une règle est applicable, elle produit un nouvel état. La recherche compare cet état au but recherché.
 
 ```mermaid
 flowchart TD
     A[Lire les faits et les règles] --> B[Examiner une règle]
-    B --> C{Applicable}
-    C -->|Oui| D[Mettre à jour les faits]
-    C -->|Non| E[Examiner une autre possibilité]
-    D --> F{But atteint}
-    F -->|Oui| G[Afficher le résultat]
-    F -->|Non| B
-    E --> B
+    B --> C{Règle applicable}
+    C -->|Oui| D[Calculer le nouvel état]
+    D --> E{But atteint}
+    E -->|Oui| F[Afficher le résultat]
+    E -->|Non| B
+    C -->|Non| G[Explorer une autre possibilité]
+    G --> B
 ```
 
-## Compilation et exécution
+## Versions et données
+
+- `code1.c` propose un premier moteur et lit `monkeys.txt`.
+- `code2.c` explore les états avec retour arrière et lit `blocs.txt`.
+- `school.txt` et `berger.txt` fournissent d’autres exemples de problèmes.
+
+Les fichiers de données décrivent l’état initial, le but et les règles avec leurs préconditions et leurs effets.
+
+## Compiler et lancer
 
 Avec GCC, depuis la racine du dépôt
 
@@ -34,8 +37,8 @@ gcc -std=gnu11 code2.c -o moteur-retour-arriere
 ./moteur-retour-arriere
 ```
 
-Les programmes lisent leurs fichiers de données dans le répertoire courant.
+Les programmes cherchent leurs fichiers de données dans le répertoire courant.
 
 ## Compétences mobilisées
 
-Langage C · Structures de données · Lecture de fichiers · Recherche et raisonnement logique
+Langage C · Structures de données · Lecture de fichiers · Représentation d’états · Recherche logique
