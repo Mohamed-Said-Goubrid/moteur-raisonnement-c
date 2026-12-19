@@ -13,8 +13,8 @@ function updateOptions() {
   }
   if (scenario.selectedOptions[0].disabled) scenario.value = "monkeys";
   hint.textContent = limited
-    ? "Le programme 1 accepte les problèmes des singes et de l’école."
-    : "Le programme 2 accepte les quatre problèmes.";
+    ? "Avec le programme 1, choisissez les singes ou l’école."
+    : "Les quatre problèmes sont disponibles avec le programme 2.";
 }
 engine.addEventListener("change", updateOptions);
 updateOptions();
@@ -38,8 +38,8 @@ form.addEventListener("submit", event => {
       status.textContent = data.exitCode !== 0
         ? "Le programme s’est terminé avec le code " + data.exitCode + "."
         : data.output.includes("But atteint")
-          ? "Recherche terminée · objectif atteint."
-          : "Recherche terminée · consultez la sortie.";
+          ? "But atteint !"
+          : "Recherche terminée. Consultez le résultat ci-dessous.";
     } else {
       status.textContent = "L’exécution n’a pas abouti.";
       output.textContent = data.message;

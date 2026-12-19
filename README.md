@@ -1,41 +1,28 @@
 # Moteur de raisonnement logique en C
 
-## Essayer le projet
+Nous avons réalisé ce projet en binôme. Le programme part d’une liste de faits, applique des règles et cherche à atteindre un objectif. Les exemples sont décrits dans des fichiers texte.
 
-- [Exécuter le moteur C dans le navigateur](https://mohamed-said-goubrid.github.io/moteur-raisonnement-c/)
-- [Télécharger la version Windows 64 bits](./applications/moteur-windows-x64.zip?raw=1) — extraire l’archive puis ouvrir `Lancer-Moteur.bat`.
-- [Télécharger la version Linux 64 bits](./applications/moteur-linux-x64.tar.gz?raw=1) — extraire l’archive puis lancer `./Lancer-Moteur.sh`.
+## Essayer un exemple
 
-Le menu propose les programmes et leurs exemples. La démonstration en ligne exécute les programmes C compilés en WebAssembly avec les fichiers d’exemple du projet.
+[**Lancer le moteur dans le navigateur**](https://mohamed-said-goubrid.github.io/moteur-raisonnement-c/)
 
+On peut choisir un problème et lire les étapes affichées par le programme. La page exécute les deux programmes C compilés en WebAssembly.
 
-Projet universitaire réalisé en binôme autour d’un moteur qui explore des états à partir de faits et de règles. Deux programmes illustrent la recherche d’un but et l’exploration de possibilités.
+Pour les lancer sur son ordinateur
 
-## Principe
+- [Windows 64 bits](./applications/moteur-windows-x64.zip?raw=1) — extraire l’archive et ouvrir `Lancer-Moteur.bat`.
+- [Linux 64 bits](./applications/moteur-linux-x64.tar.gz?raw=1) — extraire l’archive et lancer `./Lancer-Moteur.sh`.
 
-Une situation de départ est décrite par des faits. Une règle comporte des préconditions ainsi que des faits à ajouter ou à retirer. Lorsqu’une règle est applicable, elle produit un nouvel état. La recherche compare cet état au but recherché.
+Le menu permet de choisir le programme et le problème.
 
-```mermaid
-flowchart TD
-    A[Lire les faits et les règles] --> B[Examiner une règle]
-    B --> C{Règle applicable}
-    C -->|Oui| D[Calculer le nouvel état]
-    D --> E{But atteint}
-    E -->|Oui| F[Afficher le résultat]
-    E -->|Non| B
-    C -->|Non| G[Explorer une autre possibilité]
-    G --> B
-```
+## Les deux versions
 
-## Versions et données
+- `code1.c` applique les règles au fur et à mesure. Il est prévu pour les exemples des singes et de l’école.
+- `code2.c` explore plusieurs états et revient en arrière pour chercher une autre piste. Il peut aussi traiter les blocs et le problème du loup, de la chèvre et du chou.
 
-- `code1.c` propose un premier moteur et lit `monkeys.txt`.
-- `code2.c` explore les états avec retour arrière et lit `blocs.txt`.
-- `school.txt` et `berger.txt` fournissent d’autres exemples de problèmes.
+Les fichiers `monkeys.txt`, `school.txt`, `blocs.txt` et `berger.txt` donnent les faits de départ, le but et les règles. Chaque règle indique ce qui doit être vrai, les faits à ajouter et ceux à retirer.
 
-Les fichiers de données décrivent l’état initial, le but et les règles avec leurs préconditions et leurs effets.
-
-## Compiler et lancer
+## Compiler depuis les sources
 
 Avec GCC, depuis la racine du dépôt
 
@@ -46,19 +33,15 @@ gcc -std=gnu11 code2.c -o moteur-retour-arriere
 ./moteur-retour-arriere
 ```
 
-Les programmes cherchent leurs fichiers de données dans le répertoire courant.
+Les programmes lisent leur fichier d’exemple dans le dossier courant. `code1.c` attend `monkeys.txt` et `code2.c` attend `blocs.txt`.
 
-## Compétences mobilisées
+## Version dans le navigateur
 
-Langage C · Structures de données · Lecture de fichiers · Représentation d’états · Recherche logique
-
-## Démonstration web
-
-Les fichiers de la démonstration se trouvent dans `docs/`. Les modules WebAssembly ont été compilés depuis `code1.c` et `code2.c` avec Zig 0.15.2.
+La page et ses fichiers sont dans `docs/`. Les fichiers WebAssembly ont été compilés avec Zig 0.15.2.
 
 ```sh
 zig cc -Os -target wasm32-wasi -lc code1.c -o docs/wasm/code1.wasm
 zig cc -Os -target wasm32-wasi -lc code2.c -o docs/wasm/code2.wasm
 ```
 
-La bibliothèque [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) fournit les entrées et sorties dans le navigateur. Ses licences figurent dans `docs/vendor/`.
+La bibliothèque [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) est utilisée pour les entrées et sorties. Ses licences sont dans `docs/vendor/`.
