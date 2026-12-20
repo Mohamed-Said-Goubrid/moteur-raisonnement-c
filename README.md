@@ -2,31 +2,43 @@
 
 ![Schéma du moteur de raisonnement en C](./assets/visuel-projet.svg)
 
-Nous avons réalisé ce projet en binôme. Le programme part d’une liste de faits, applique des règles et cherche à atteindre un objectif. Les exemples sont décrits dans des fichiers texte.
+## Le projet
 
-## Essayer un exemple
+Nous avons réalisé en binôme deux versions d’un moteur de raisonnement en C. Un problème décrit les faits de départ, le but à atteindre et les actions possibles. Le programme cherche des actions dont les conditions sont réunies, puis met les faits à jour.
 
-[**Lancer le moteur dans le navigateur**](https://mohamed-said-goubrid.github.io/moteur-raisonnement-c/)
+## Comment une règle fonctionne
 
-On peut choisir un problème et lire les étapes affichées par le programme. La page exécute les deux programmes C compilés en WebAssembly.
+Chaque action contient des préconditions, des faits à ajouter et des faits à retirer. Si toutes les préconditions sont présentes, l’action peut produire un nouvel état. Le but est atteint lorsque tous les faits demandés sont présents.
 
-Pour les lancer sur son ordinateur
-
-- [Windows 64 bits](./applications/moteur-windows-x64.zip?raw=1) — extraire l’archive et ouvrir `Lancer-Moteur.bat`.
-- [Linux 64 bits](./applications/moteur-linux-x64.tar.gz?raw=1) — extraire l’archive et lancer `./Lancer-Moteur.sh`.
-
-Le menu permet de choisir le programme et le problème.
+Dans `monkeys.txt`, le singe doit atteindre les bananes. Il peut notamment déplacer une chaise, monter dessus, prendre les bananes puis les manger. Le programme affiche les règles appliquées et indique si le but a été atteint.
 
 ## Les deux versions
 
-- `code1.c` applique les règles au fur et à mesure. Il est prévu pour les exemples des singes et de l’école.
-- `code2.c` explore plusieurs états et revient en arrière pour chercher une autre piste. Il peut aussi traiter les blocs et le problème du loup, de la chèvre et du chou.
+- `code1.c` applique une règle à chaque étape et évite de réutiliser une règle déjà appliquée. Si aucune règle ne convient avant d’atteindre le but, la recherche s’arrête.
+- `code2.c` conserve les états explorés sur le chemin courant. Quand une piste est bloquée, il revient à l’état précédent pour essayer une autre règle. L’ordre des règles est mélangé au démarrage, donc le chemin affiché peut varier.
 
-Les fichiers `monkeys.txt`, `school.txt`, `blocs.txt` et `berger.txt` donnent les faits de départ, le but et les règles. Chaque règle indique ce qui doit être vrai, les faits à ajouter et ceux à retirer.
+## Les fichiers d’exemple
 
+- `monkeys.txt` décrit le problème du singe et des bananes.
+- `school.txt` décrit les actions nécessaires pour emmener un enfant à l’école.
+- `blocs.txt` porte sur le déplacement de blocs.
+- `berger.txt` décrit la traversée du loup, de la chèvre et du chou.
+
+Les lignes `start` et `finish` donnent le départ et le but. Chaque bloc d’action contient ensuite `preconds`, `add` et `delete`.
+
+## Essayer dans le navigateur
+
+[Ouvrir le moteur de raisonnement](https://mohamed-said-goubrid.github.io/moteur-raisonnement-c/)
+
+La page permet de choisir un exemple et de lire les étapes affichées. Elle exécute les programmes C compilés en WebAssembly.
+
+## Lancer une version téléchargée
+
+- [Windows 64 bits](./applications/moteur-windows-x64.zip?raw=1) — extraire l’archive et ouvrir `Lancer-Moteur.bat`.
+- [Linux 64 bits](./applications/moteur-linux-x64.tar.gz?raw=1) — extraire l’archive et lancer `./Lancer-Moteur.sh`.
 ## Compiler depuis les sources
 
-Avec GCC, depuis la racine du dépôt
+Avec GCC sous Linux, depuis la racine du dépôt
 
 ```sh
 gcc -std=gnu11 code1.c -o moteur-simple
@@ -35,15 +47,15 @@ gcc -std=gnu11 code2.c -o moteur-retour-arriere
 ./moteur-retour-arriere
 ```
 
-Les programmes lisent leur fichier d’exemple dans le dossier courant. `code1.c` attend `monkeys.txt` et `code2.c` attend `blocs.txt`.
+Les programmes ouvrent leur fichier depuis le dossier courant. Dans les sources fournies, `code1.c` lit `monkeys.txt` et `code2.c` lit `blocs.txt`.
 
-## Version dans le navigateur
+## Fichiers de la démonstration
 
-La page et ses fichiers sont dans `docs/`. Les fichiers WebAssembly ont été compilés avec Zig 0.15.2.
+La page se trouve dans `docs/`. Les exemples utilisés par la page sont dans `docs/examples/`. Pour reconstruire les fichiers WebAssembly avec Zig 0.15.2
 
 ```sh
 zig cc -Os -target wasm32-wasi -lc code1.c -o docs/wasm/code1.wasm
 zig cc -Os -target wasm32-wasi -lc code2.c -o docs/wasm/code2.wasm
 ```
 
-La bibliothèque [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) est utilisée pour les entrées et sorties. Ses licences sont dans `docs/vendor/`.
+La bibliothèque [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) fournit les entrées et sorties utilisées par la page. Ses licences sont dans `docs/vendor/`.
