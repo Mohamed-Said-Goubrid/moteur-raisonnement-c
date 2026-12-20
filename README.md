@@ -1,5 +1,7 @@
 # Moteur de raisonnement logique en C
 
+![Schéma du moteur de raisonnement en C](./assets/visuel-projet.svg)
+
 Nous avons réalisé ce projet en binôme. Le programme part d’une liste de faits, applique des règles et cherche à atteindre un objectif. Les exemples sont décrits dans des fichiers texte.
 
 ## Essayer un exemple
